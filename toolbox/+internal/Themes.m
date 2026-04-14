@@ -54,12 +54,9 @@ classdef Themes
             catch
                 fontSize = 14;
             end
-            try
-                screenPPI = get(groot, 'ScreenPixelsPerInch');
-            catch
-                screenPPI = 96;
-            end
-            fontSize = round(fontSize * screenPPI / 72);
+            % xterm.js expects CSS pixels, which always use 96 PPI
+            % regardless of display density.
+            fontSize = round(fontSize * 96 / 72);
 
             % --- Resolve colors ---
             presets = internal.Themes.presets();
