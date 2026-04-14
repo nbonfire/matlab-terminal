@@ -46,11 +46,13 @@ classdef Themes
             %   Handles "auto", named presets, and custom structs.
             %   Adds font settings from MATLAB preferences and computes isDark.
 
-            % --- Font settings (always from MATLAB, not theme) ---
+            % --- Font settings (from MATLAB preferences) ---
             fontFamily = 'Consolas, ''DejaVu Sans Mono'', ''Liberation Mono'', monospace';
             try
                 s = settings;
                 fontSize = s.matlab.fonts.codefont.Size.ActiveValue;
+                userFont = char(s.matlab.fonts.codefont.Name.ActiveValue);
+                fontFamily = ['''' userFont ''', ' fontFamily];
             catch
                 fontSize = 14;
             end
